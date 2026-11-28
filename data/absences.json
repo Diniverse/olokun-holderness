@@ -1,0 +1,53 @@
+{
+  "_readme": "What is not measured. An absence is a finding, not an error. Map markers for absences are schematic: they mark the site, not a precise spot.",
+  "absences": [
+    {
+      "id": "sediment", "site": "mappleton",
+      "title": "Where the cliff goes", "title_key": "absence.sediment",
+      "what": "What happens to the eroded clay, sand and gravel once the sea takes it: how much moves south along the coast, and how much is stored offshore.",
+      "status": "Long-term studies of this sediment cell suggest that only part of the eroded volume can be found along the coast to the south. The rest is thought to be stored in nearshore and offshore banks. No routine survey here tracks it.",
+      "why_invisible": "Monitoring watches the cliff top. Once material leaves the cliff, it leaves the frame. The seabed survey is too coarse to see it.",
+      "sources": ["montreuil2012"]
+    },
+    {
+      "id": "below-water", "site": "mappleton",
+      "title": "The ground under the sea, at the same detail as the land", "title_key": "absence.below_water",
+      "what": "Seabed shape near the shore at metre resolution, and how it changes.",
+      "status": "The land is measured every metre. The seabed here is known in blocks of about 70 × 116 m, using a different height reference. LiDAR stops at the water surface.",
+      "why_invisible": "Light-based instruments can't see through turbid sea water. Ship surveys are costly and rare close to shore.",
+      "sources": ["ea-lidar", "emodnet"]
+    },
+    {
+      "id": "inside-cliff", "site": "mappleton",
+      "title": "Inside the cliff", "title_key": "absence.inside_cliff",
+      "what": "Groundwater, cracks and weak layers inside the boulder clay, which control when and how the cliff falls.",
+      "status": "Instrumented at one research site (Aldbrough, about 6 km south). Not monitored at Mappleton.",
+      "why_invisible": "Routine monitoring records where the edge is, not what is happening inside it.",
+      "sources": ["hobbs2020"]
+    },
+    {
+      "id": "losses", "site": "mappleton",
+      "title": "What has been lost, and who bears it", "title_key": "absence.losses",
+      "what": "Homes, farmland, roads, caravans and livelihoods lost to erosion, and what owners received.",
+      "status": "The council states there is no approved process for compensating for the loss of private property. Limited relocation help exists. We found no official public count of properties lost on this coast.",
+      "why_invisible": "Erosion is recorded in metres per year, not in what it took.",
+      "sources": ["eryc-support"]
+    },
+    {
+      "id": "lost-places", "site": "mappleton",
+      "title": "The places already gone", "title_key": "absence.lost_places",
+      "what": "Villages and towns taken by the sea before measurement began.",
+      "status": "Easington Parish Council lists 16 lost villages on the southern Holderness coast, including Ravenser Odd, a medieval port. Sources differ on dates and numbers, and there is no agreed list for the whole coast.",
+      "why_invisible": "A place that left no record can't be counted. Counting depends on whose records survive.",
+      "sources": ["easington", "simmons2024", "sheppard1912"]
+    },
+    {
+      "id": "residents", "site": "mappleton",
+      "title": "Residents' own accounts", "title_key": "absence.residents",
+      "what": "How people at Mappleton and along this coast describe it, its changes, and what matters to them.",
+      "status": "Not gathered here. This observatory will not invent or paraphrase them. A council oral history project exists; its recordings are not reproduced here.",
+      "why_invisible": "Decision-making systems don't usually treat this as data.",
+      "sources": ["changing-horizons"]
+    }
+  ]
+}

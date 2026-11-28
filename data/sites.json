@@ -1,0 +1,44 @@
+{
+  "_readme": "Sites observed by this Olokun instance. Coordinates are WGS84. Say where they came from.",
+  "sites": [
+    {
+      "id": "mappleton",
+      "name": "Mappleton",
+      "name_key": "place.mappleton",
+      "context": "Holderness Coast, East Riding of Yorkshire, England",
+      "context_keys": ["place.holderness", "place.east_riding", "place.england"],
+      "lat": 53.876796,
+      "lon": -0.13508,
+      "zoom": 15,
+      "coordinate_source": "Centre of the defended frontage recorded as 'Revetment – Permeable' in Environment Agency NCERM 2024 (frontages 15510–15540), at British National Grid 522700, 443900, converted to WGS84. Mappleton village is OpenStreetMap node 56107196.",
+      "coordinate_source_url": "https://www.openstreetmap.org/node/56107196",
+      "coordinate_caveat": "This point marks the centre of the 3D world, beside the rock revetment. It is not a survey mark.",
+      "overlays": [
+        {
+          "id": "hillshade", "label": "Ground shape: EA LiDAR hillshade (1 m)", "type": "wms", "default": false,
+          "url": "https://environment.data.gov.uk/spatialdata/lidar-composite-digital-terrain-model-dtm-1m/wms",
+          "layers": "Lidar_Composite_Hillshade_DTM_1m", "opacity": 0.7,
+          "attribution": "LiDAR © Environment Agency, <a href=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\">OGL v3</a>"
+        },
+        {
+          "id": "ncerm2105", "label": "Projected loss to 2105 (EA NCERM 2024, model)", "type": "wms", "default": true,
+          "url": "https://environment.data.gov.uk/spatialdata/ncern-national-2024/wms",
+          "layers": "NCERM_SMP_2105_70CC", "opacity": 0.55, "transparent": true,
+          "attribution": "Erosion projections © Environment Agency, <a href=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\">OGL v3</a>"
+        },
+        {
+          "id": "ncerm2055", "label": "Projected loss to 2055 (EA NCERM 2024, model)", "type": "wms", "default": true,
+          "url": "https://environment.data.gov.uk/spatialdata/ncern-national-2024/wms",
+          "layers": "NCERM_SMP_2055_70CC", "opacity": 0.65, "transparent": true,
+          "attribution": "Erosion projections © Environment Agency, <a href=\"https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/\">OGL v3</a>"
+        },
+        {
+          "id": "seabed", "label": "Seabed depth: EMODnet (about 115 m cells)", "type": "wms", "default": false,
+          "url": "https://ows.emodnet-bathymetry.eu/wms", "version": "1.1.1",
+          "layers": "emodnet:mean_atlas_land", "opacity": 0.75,
+          "attribution": "Bathymetry: <a href=\"https://emodnet.ec.europa.eu/en/bathymetry\">EMODnet</a>, CC BY 4.0"
+        }
+      ]
+    }
+  ]
+}

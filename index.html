@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olokun · Mappleton, Holderness Coast: an observatory of what lies below</title>
+  <meta name="description" content="Olokun at Mappleton shows how the eroding Holderness Coast is seen by lasers, satellites, monitoring, models and other species, and what each one misses. Includes a true-scale WebXR world built from open data.">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%231d1f21' stroke-width='1.5'/%3E%3Cpath d='M3 9.5c1.7-1.3 3.3 1.3 5 0s3.3 1.3 5 0' fill='none' stroke='%231d1f21' stroke-width='1.3'/%3E%3C/svg%3E">
+</head>
+<body class="map-page">
+  <a class="skip" href="#panel">Skip to the observer list</a>
+  <header class="site-header">
+    <h1 class="brand"><a href="./">Olokun</a></h1>
+    <span class="site-name" id="site-name">Mappleton · Holderness Coast, East Riding of Yorkshire</span>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page" data-i18n="nav.map">Map</a>
+      <a href="about/" data-i18n="nav.about">About &amp; method</a>
+      <a href="xr/" data-i18n="nav.xr">XR</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <div id="map" role="region" aria-label="Map of the Mappleton coast. Markers are keyboard-focusable; use Tab to reach them and Enter to open."></div>
+
+    <aside class="panel" id="panel" aria-label="Observatory panel">
+      <div class="tabs" role="tablist" aria-label="Views">
+        <button role="tab" id="tab-layers" aria-controls="p-layers" aria-selected="true" data-i18n="tab.layers">Observers</button>
+        <button role="tab" id="tab-absences" aria-controls="p-absences" aria-selected="false" tabindex="-1" data-i18n="tab.absences">Not measured</button>
+        <button role="tab" id="tab-scale" aria-controls="p-scale" aria-selected="false" tabindex="-1" data-i18n="tab.scale">Scale</button>
+        <button role="tab" id="tab-below" aria-controls="p-below" aria-selected="false" tabindex="-1" data-i18n="tab.below">Below the pixel</button>
+        <button role="tab" id="tab-annotate" aria-controls="p-annotate" aria-selected="false" tabindex="-1" data-i18n="tab.annotate">Annotate</button>
+      </div>
+
+      <!-- Observers -->
+      <section role="tabpanel" id="p-layers" aria-labelledby="tab-layers" tabindex="0">
+        <p class="lede">Each observer sees this eroding coast differently. Every item carries one kind of knowledge, a source, a date, a resolution and a certainty level. Each one also says what it misses.</p>
+        <fieldset>
+          <legend data-i18n="ui.imagery">Imagery year</legend>
+          <div class="row">
+            <label><input type="radio" name="imagery" value="2016" checked> 2016 <span class="note">(CC BY 4.0)</span></label>
+            <label><input type="radio" name="imagery" value="2024"> 2024 <span class="note">(CC BY-NC-SA 4.0)</span></label>
+            <label><input type="checkbox" id="labels-toggle" checked> <span data-i18n="ui.labels">Place labels</span></label>
+          </div>
+          <p class="note">These are cloudless mosaics of many Sentinel-2 scenes, not single photos. Pixels are drawn sharp on purpose, so you can see the grain of the observer.</p>
+        </fieldset>
+        <fieldset>
+          <legend data-i18n="ui.overlays">Other observers' layers</legend>
+          <div id="overlay-list"></div>
+          <p class="note">Loaded live from the Environment Agency and EMODnet. If a layer stays blank, that service is not responding.</p>
+        </fieldset>
+        <div id="tag-groups"></div>
+        <p class="note">Map markers are grouped around the centre of the defended frontage. They do not mark exact sample positions.</p>
+      </section>
+
+      <!-- Absences -->
+      <section role="tabpanel" id="p-absences" aria-labelledby="tab-absences" tabindex="0" hidden>
+        <h2><span class="bi inline" data-bi="tab.absences">Not measured</span></h2>
+        <p class="lede">An absence is a finding, not an error. These are things that matter on this coast that no observer here records. Their markers on the map are dashed and hatched, and placed schematically.</p>
+        <label class="row" style="margin-bottom:1rem"><input type="checkbox" id="absence-toggle" checked> Show absences on the map</label>
+        <div id="absence-list"></div>
+      </section>
+
+      <!-- Scale -->
+      <section role="tabpanel" id="p-scale" aria-labelledby="tab-scale" tabindex="0" hidden>
+        <h2>Feel the pixel</h2>
+        <p class="lede">A satellite pixel is one number for a whole square of ground or water. Drop a true-scale square anywhere to see how much one pixel holds.</p>
+        <div class="row" style="margin-bottom:.75rem">
+          <button type="button" id="btn-s10" aria-pressed="false"><span class="bi" data-bi="ui.scale_10">10 m square: one Sentinel-2 pixel</span></button>
+          <button type="button" id="btn-s30" aria-pressed="false"><span class="bi" data-bi="ui.scale_30">30 m square: one Landsat pixel</span></button>
+        </div>
+        <p class="note">Press a button, then tap the map to place the square. On a keyboard, use "Place at map centre".</p>
+        <div class="row" style="margin-bottom:1rem">
+          <button type="button" id="btn-centre">Place both at map centre</button>
+          <button type="button" id="btn-clear-scale">Remove squares</button>
+        </div>
+        <div class="readout" id="scale-readout" aria-live="polite"></div>
+        <p class="note">The squares are drawn from metres at this latitude, so they stay true at every zoom. The real Sentinel-2 and Landsat pixel grids are aligned to UTM zone 30N, so these squares show the size of a pixel, not where its edges fall.</p>
+      </section>
+
+      <!-- Below the pixel -->
+      <section role="tabpanel" id="p-below" aria-labelledby="tab-below" tabindex="0" hidden>
+        <h2>Step inside, at true scale</h2>
+        <p>One kilometre of this coast, rebuilt in 3D from Environment Agency LiDAR (measured every metre), with the EMODnet seabed and the EA's projected loss zones for 2055 and 2105. Stand inside a 10 m satellite pixel, on today's cliff top, or where the cliff is projected to be in 2105.</p>
+        <p><a class="btn" href="xr/" style="display:inline-block;text-decoration:none">Open the 3D world</a></p>
+        <p class="note">Works in a phone or laptop browser. On a Quest 3, open it in the headset browser and press "Enter VR". Colours show height, not appearance: no photographs are used.</p>
+        <div class="pending-capture" role="img" aria-label="Empty placeholder: capture pending" style="margin-top:1rem">
+          <div><strong data-i18n="ui.capture_pending">Capture pending</strong>A 360° photo or Gaussian splat at human scale, to be made on site with residents' consent.</div>
+        </div>
+      </section>
+
+      <!-- Annotate -->
+      <section role="tabpanel" id="p-annotate" aria-labelledby="tab-annotate" tabindex="0" hidden>
+        <div class="local-banner" role="note"><strong data-i18n="ui.local_demo">Local demo, not shared</strong><br>Notes stay in this browser only (localStorage). Nothing is sent anywhere. In the real observatory, how contributions are reviewed and governed will be decided with residents of this coast.</div>
+        <h2>Flag a blind spot or propose an observation</h2>
+        <form id="ann-form" novalidate>
+          <div class="field">
+            <span class="label">1. Location</span>
+            <div class="row">
+              <button type="button" id="btn-pin" aria-pressed="false"><span data-i18n="ui.drop_pin">Drop a pin</span></button>
+              <button type="button" id="btn-pin-centre">Use map centre</button>
+            </div>
+            <p class="note" id="pin-status" aria-live="polite">No location yet.</p>
+          </div>
+          <div class="field">
+            <label for="ann-tag">2. Kind of knowledge</label>
+            <select id="ann-tag" required></select>
+          </div>
+          <div class="field">
+            <label for="ann-cert">3. Certainty</label>
+            <select id="ann-cert" required>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+              <option value="unknown" selected>Unknown</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ann-note">4. Note</label>
+            <textarea id="ann-note" rows="4" maxlength="2000" required placeholder="What is missing here? What should be observed differently?"></textarea>
+          </div>
+          <div class="row">
+            <button type="submit" class="primary" data-i18n="ui.save">Save note</button>
+            <p class="status" id="ann-status" role="status"></p>
+          </div>
+        </form>
+        <h3 style="margin-top:1.5rem">Your local notes <span class="note" id="ann-count"></span></h3>
+        <ul class="ann-list" id="ann-list"></ul>
+        <div class="row">
+          <button type="button" id="btn-export"><span data-i18n="ui.export">Export as JSON</span></button>
+          <button type="button" id="btn-clear-ann">Delete all local notes</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <p>Olokun · Holderness, a second site of the Olokun observatory by Noah Misan Okwudini. Prototype v0. Code: MIT. Text and data: CC BY 4.0. Imagery and labels are under their own licences, credited on the map. <a href="about/">About &amp; method</a> · <a href="https://github.com/Diniverse/olokun-holderness">Source on GitHub</a></p>
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

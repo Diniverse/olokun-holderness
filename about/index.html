@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About &amp; method · Olokun · Holderness</title>
+  <meta name="description" content="How the Mappleton observatory works: the observers, the kinds of knowledge, the absence principle, the 3D world, and its sources.">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%231d1f21' stroke-width='1.5'/%3E%3Cpath d='M3 9.5c1.7-1.3 3.3 1.3 5 0s3.3 1.3 5 0' fill='none' stroke='%231d1f21' stroke-width='1.3'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <p class="brand"><a href="../">Olokun</a></p>
+    <nav aria-label="Main">
+      <a href="../" data-i18n="nav.map">Map</a>
+      <a href="./" aria-current="page" data-i18n="nav.about">About &amp; method</a>
+      <a href="../xr/" data-i18n="nav.xr">XR</a>
+    </nav>
+  </header>
+
+  <main id="main" class="prose">
+    <h1>About &amp; method</h1>
+    <p class="lede">Olokun is an observatory that shows how one stretch of coast is seen by different observers (lasers, satellites, monitoring posts, models, other species, residents) and what each one misses. This is its second site: Mappleton, on the Holderness Coast of East Yorkshire.</p>
+
+    <h2>Why Mappleton</h2>
+    <p>The Holderness Coast is soft glacial clay, and it is one of the fastest-eroding coastlines in Europe. A British Geological Survey site a few kilometres south measured an average loss of 1.8 m a year. At Mappleton, a short stretch is protected by a rock revetment, and the cliffs either side are not.</p>
+    <p>The Environment Agency's 2024 projections show the result: behind the defences, no loss to 2105. To the north, 238 m. To the south, up to 553 m. Why the rates differ either side of the defences is debated. The observatory shows the projection and the debate side by side rather than settling it.</p>
+
+    <h2>A measured coast, and its blind spots</h2>
+    <p>Olokun's first site, Oreta on Lagos Lagoon, is barely measured at all. Mappleton is the opposite: cliff-top posts since 1951, aerial and LiDAR surveys twice a year, a wave buoy, national projections. Even here, whole things stay invisible: where the eroded cliff goes, what is happening inside it, what has been lost and by whom, and residents' own accounts. More measurement does not mean nothing is missed.</p>
+
+    <h2>The 3D world</h2>
+    <p>The <a href="../xr/">3D world</a> rebuilds one kilometre of this coast at true scale from open data:</p>
+    <ul>
+      <li><strong>Land:</strong> Environment Agency LiDAR, measured every metre and averaged to 2 m so it runs on a headset and a phone.</li>
+      <li><strong>Seabed:</strong> EMODnet, in blocks of about 70 × 116 m. The difference in detail between land and seabed is shown, not smoothed over.</li>
+      <li><strong>Projected loss:</strong> the EA's 2055 and 2105 zones, tinted onto the same ground. These are model output, labelled as such.</li>
+      <li><strong>Scale:</strong> a 10 m square (one Sentinel-2 pixel), a 30 m square (one Landsat pixel), and a 1.7 m figure.</li>
+      <li><strong>Absences:</strong> dashed, empty volumes and labels for what is not measured or not gathered.</li>
+    </ul>
+    <p>Two seams are left visible on purpose. Below about −1.5 m, the LiDAR hit the sea surface rather than the ground, so the land model simply stops. And the seabed uses a different height reference (Lowest Astronomical Tide) from the land (Ordnance Datum Newlyn). Colours show height, not appearance: no photographs are used, because no openly licensed high-resolution imagery of this coast was found.</p>
+
+    <h2>Kinds of knowledge</h2>
+    <p>Every item carries exactly one tag, shown with a colour, an icon <em>and</em> a text label. This site adds a <strong>modelled</strong> tag, so that projections are never mistaken for measurements.</p>
+    <table>
+      <thead><tr><th scope="col">Tag</th><th scope="col">What it holds</th><th scope="col">Here</th></tr></thead>
+      <tbody id="tag-table"></tbody>
+    </table>
+
+    <h2>The absence principle</h2>
+    <p>What is <em>not</em> measured is shown as carefully as what is. Absences have their own list and their own dashed, hatched markers. An absence is a finding, not an error.</p>
+    <ul id="absence-list"><li>Loading…</li></ul>
+    <p>The <strong>situated</strong> and <strong>cosmology</strong> layers ship empty. Nothing will be invented or paraphrased to fill them. A council oral history project, Changing Horizons, has recorded residents of this coast. It is linked from the sources, not reproduced here.</p>
+
+    <h2>Contributions and governance</h2>
+    <p>The annotation tool is a <strong>local demo</strong>: notes stay in your browser. How contributions would be reviewed and governed is not decided in advance. It would be worked out with people who live on this coast.</p>
+
+    <h2>Sources</h2>
+    <ul id="source-list"><li>Loading…</li></ul>
+
+    <h2>Related work</h2>
+    <p>The 360 Lab (Loughborough University) has made 360 video and a 3D model of the Holderness Coast. That work is all rights reserved and is not reused here. <a href="https://360lab.lboro.ac.uk/project/east-riding-coast/">See their project</a>.</p>
+
+    <h2>Licences</h2>
+    <ul>
+      <li>Code: MIT. Text and data files: CC BY 4.0.</li>
+      <li>Contains Environment Agency information © Environment Agency and database right, Open Government Licence v3.0 (LiDAR, NCERM).</li>
+      <li>EMODnet Digital Bathymetry (DTM 2024), CC BY 4.0.</li>
+      <li>Imagery: EOxCloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data): 2016 CC BY 4.0; 2024 CC BY-NC-SA 4.0.</li>
+      <li>Labels: data © OpenStreetMap contributors (ODbL), rendering © EOX and MapServer.</li>
+      <li>Libraries: Leaflet (BSD-2-Clause), three.js (MIT).</li>
+    </ul>
+
+    <h2>Who</h2>
+    <p>Made by Noah Misan Okwudini, artist, researcher and technologist (BSc Computer Science; MRes Digital Media, University of Hull). Olokun's first site is <a href="https://diniverse.github.io/olokun/">Oreta, Lagos Lagoon</a>.</p>
+  </main>
+
+  <script type="module">
+    import { loadI18n, applyStatic, bi } from '../js/i18n.js';
+    const get = n => fetch(`../data/${n}.json`).then(r => r.json());
+    const [obs, abs, src] = await Promise.all([get('observers'), get('absences'), get('sources')]);
+    await loadI18n('../');
+    applyStatic();
+    const el = (t, p = {}, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k.filter(Boolean)); return n; };
+    const tb = document.getElementById('tag-table');
+    obs.tags.forEach(t => {
+      const n = obs.items.filter(i => i.tag === t.id).length;
+      tb.append(el('tr', {},
+        el('td', {}, el('span', { className: `tag-chip t-${t.id}` }, bi(t.label_key, t.label))),
+        el('td', { textContent: t.blurb }),
+        el('td', { textContent: n ? `${n} item${n === 1 ? '' : 's'}` : 'Empty: ' + (t.empty_text || '') })));
+    });
+    document.getElementById('absence-list').replaceChildren(...abs.absences.map(a => el('li', {}, el('strong', { textContent: a.title }), `: ${a.what}`)));
+    document.getElementById('source-list').replaceChildren(...src.sources.map(s => el('li', {},
+      `${s.authors} (${s.date || s.year}). `, el('a', { href: s.url, textContent: s.title }), s.outlet ? `. ${s.outlet}.` : '.',
+      s.doi ? ` doi:${s.doi}.` : '', s.licence ? ` Licence: ${s.licence}.` : '', s.verified ? '' : ' (Not yet fully verified.)')));
+  </script>
+</body>
+</html>

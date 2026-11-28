@@ -1,0 +1,100 @@
+{
+  "_readme": "Observers: the ways the Mappleton coast is 'seen'. Each item has exactly one tag. Certainty is one of: high, medium, low, unknown. 'misses' says what this observer cannot see. Source ids refer to data/sources.json.",
+  "tags": [
+    { "id": "measured", "label": "Measured", "label_key": "tag.measured", "blurb": "Satellite, aircraft and instrument data.", "colour": "#2b5d8a" },
+    { "id": "modelled", "label": "Modelled", "label_key": "tag.modelled", "blurb": "Projections built from measurements and assumptions. Not observations.", "colour": "#1f6f6f" },
+    { "id": "bio-indicator", "label": "Bio-indicator", "label_key": "tag.bio-indicator", "blurb": "Other species whose presence tracks the coast.", "colour": "#3b7a4b" },
+    { "id": "situated", "label": "Situated", "label_key": "tag.situated", "blurb": "Residents' own knowledge of this coast.", "colour": "#99591c", "empty_text": "To be gathered with Holderness residents, with consent." },
+    { "id": "cosmology", "label": "Cosmology", "label_key": "tag.cosmology", "blurb": "Cosmological, ritual and spiritual knowledge of the sea and land.", "colour": "#6b4a94", "empty_text": "To be gathered with Holderness residents, with consent." },
+    { "id": "speculation", "label": "Speculation", "label_key": "tag.speculation", "blurb": "Proposals and what-ifs: things that could be observed differently.", "colour": "#8c3a5e" }
+  ],
+  "items": [
+    {
+      "id": "ea-lidar", "site": "mappleton", "tag": "measured",
+      "title": "Airborne LiDAR: the shape of the land",
+      "summary": "Laser pulses from an aircraft measure ground height every metre. The 3D world is built from this. It shows the 15–22 m cliffs, the beach and the fields behind them.",
+      "misses": "Anything under water: the laser reflects off the sea surface. It sees no inside of the cliff: no groundwater, no cracks. The composite mixes surveys from different dates.",
+      "source": "ea-lidar", "date": "Composite of several surveys (dates vary by tile)",
+      "resolution": "1 m (the 3D world averages it to 2 m)",
+      "certainty": "high", "certainty_note": "High for ground height on the date of each survey."
+    },
+    {
+      "id": "eryc-monitoring", "site": "mappleton", "tag": "measured",
+      "title": "East Riding cliff-top monitoring",
+      "summary": "Erosion marker posts were set up along this coast in 1951 and measured by tape to the cliff edge. Today the council and the regional monitoring programme also use aerial imagery and LiDAR every spring and autumn.",
+      "misses": "What happens between profiles, under the sea, and inside the cliff. It records where the edge is, not why it fails.",
+      "source": "eryc-monitoring", "date": "1951 to present",
+      "resolution": "Profiles about 500 m apart (tape and GPS); aerial surveys twice a year",
+      "certainty": "high", "certainty_note": "High for cliff-top position at each profile."
+    },
+    {
+      "id": "bgs-aldbrough", "site": "mappleton", "tag": "measured",
+      "title": "Instrumented cliff at Aldbrough (BGS)",
+      "summary": "About 6 km south, the British Geological Survey scanned the cliff with lasers and drilled instrumented boreholes into it. They measured an average recession of 1.8 m a year, and up to 3.4 m.",
+      "misses": "Everywhere else. This is the only place on the coast where the inside of the cliff is instrumented.",
+      "source": "hobbs2020", "date": "Published 2020",
+      "resolution": "One site; terrestrial laser scanning and boreholes",
+      "certainty": "high", "certainty_note": "High for Aldbrough. Not transferable metre-for-metre to Mappleton."
+    },
+    {
+      "id": "hornsea-buoy", "site": "mappleton", "tag": "measured",
+      "title": "Hornsea wave buoy",
+      "summary": "A floating buoy offshore of Hornsea, north of Mappleton, records wave height and direction. It has been in place since 2007.",
+      "misses": "Waves where they actually hit the cliff toe. One point for a whole coast. Real-time readings are not quality-checked.",
+      "source": "cco-waves", "date": "2007 to present",
+      "resolution": "One location",
+      "certainty": "medium", "certainty_note": "Good at the buoy. Less certain as a proxy for the Mappleton shore."
+    },
+    {
+      "id": "emodnet", "site": "mappleton", "tag": "measured",
+      "title": "Seabed depth (EMODnet)",
+      "summary": "A Europe-wide compilation of depth surveys. Off Mappleton each value covers a block of about 70 × 116 m. It is visible in the 3D world as coarse tiles.",
+      "misses": "Nearshore detail, change over time, and where the eroded cliff material settles. It uses a different height reference (Lowest Astronomical Tide) from the land data.",
+      "source": "emodnet", "date": "DTM 2024 compilation (surveys of various dates)",
+      "resolution": "1/16 arc-minute (about 70 × 116 m here)",
+      "certainty": "medium", "certainty_note": "Measured, but coarse and compiled from surveys of different ages."
+    },
+    {
+      "id": "eox-2016", "site": "mappleton", "tag": "measured",
+      "title": "Cloudless satellite mosaic, 2016 (the base map)",
+      "summary": "Many Sentinel-2 scenes from 2016 stitched together, keeping cloud-free pixels. At 10 m a pixel, a year's erosion here (1–3 m) is smaller than one pixel.",
+      "misses": "Change smaller than 10 m, and which day each pixel shows.",
+      "source": "eox2016", "date": "2016 (composite)", "resolution": "10 m",
+      "certainty": "medium", "certainty_note": "The pixels are measured. The compositing choices are EOX's."
+    },
+    {
+      "id": "ncerm", "site": "mappleton", "tag": "modelled",
+      "title": "Projected cliff loss to 2055 and 2105",
+      "summary": "The Environment Agency's national erosion projections. Behind the Mappleton revetment: 0 m lost to 2105. To the north: 73 m by 2055 and 238 m by 2105. To the south: up to 170 m by 2055 and up to 553 m by 2105. Shown as tinted land in the 3D world.",
+      "misses": "Storms, single large failures, changes in management, and the uncertainty around the line. Why the rates differ either side of the defences is debated, and the projection does not settle it.",
+      "source": "ncerm2024", "date": "Published 2024; projections to 2055 and 2105",
+      "resolution": "Frontages from about 30 m to 1.6 km long",
+      "certainty": "medium", "certainty_note": "Shoreline management plan scenario with the dataset's '70CC' climate allowance. A model, not a measurement."
+    },
+    {
+      "id": "sand-martin", "site": "mappleton", "tag": "bio-indicator",
+      "title": "Sand martins (Riparia riparia)",
+      "summary": "Sand martins dig nest burrows into soft, steep banks and cliffs. About 4,800 open records exist for the wider Holderness area, from 1961 to 2026, mostly from eBird.",
+      "misses": "Whether, where and how many sand martins nest in the Mappleton cliffs. The records are birdwatchers' sightings over a wide area, not a colony survey.",
+      "source": "gbif-sandmartin", "date": "1961–2026 (records)",
+      "resolution": "Sighting points over a 50 × 45 km area; often coarse",
+      "certainty": "low", "certainty_note": "Low for any claim about this cliff. Nesting colonies here are not confirmed."
+    },
+    {
+      "id": "spec-sediment", "site": "mappleton", "tag": "speculation",
+      "title": "Follow the cliff into the sea",
+      "summary": "Repeated nearshore depth surveys off Mappleton, paired with the twice-yearly cliff surveys, could show where the eroded clay, sand and gravel goes.",
+      "misses": "No partner, vessel or funding yet.",
+      "source": null, "date": "Proposed", "resolution": "Indicative: metres along survey lines",
+      "certainty": "unknown", "certainty_note": "A proposal, not a measurement."
+    },
+    {
+      "id": "spec-residents", "site": "mappleton", "tag": "speculation",
+      "title": "A residents' record of the edge",
+      "summary": "People who live and farm here may notice change that monitoring does not record. A record kept by them, on their terms, could sit beside the official one.",
+      "misses": "Whether residents want this, and on what terms, is unknown.",
+      "source": null, "date": "Proposed", "resolution": "To be decided with residents",
+      "certainty": "unknown", "certainty_note": "A proposal, not a measurement."
+    }
+  ]
+}
