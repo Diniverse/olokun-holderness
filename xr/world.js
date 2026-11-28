@@ -242,6 +242,7 @@ async function main() {
   L(`Seabed: EMODnet, ${Math.round(meta.seabed.cell_m_east)} × ${Math.round(meta.seabed.cell_m_north)} m cells\nAbout 35–60 times coarser than the land.\nDepths use a different datum (LAT), not reconciled.`, 520, 260, 2, { border: '#2b5d8a' });
   L('10 m: one Sentinel-2 pixel\n30 m: one Landsat pixel\nThe dark figure is 1.7 m tall', inland.x, inland.z, 8, { size: 0.06 });
 
+  layers.labels.visible = false; // off by default; the panel describes each viewpoint instead
   Object.values(layers).forEach(o => scene.add(o));
 
   // Viewpoints: position of the viewer's feet (in VR) and a look-at target (desktop)

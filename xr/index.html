@@ -58,7 +58,7 @@
       <label><input type="checkbox" data-layer="ncerm" checked> <span class="key" style="background:#b4651c"></span>by 2055 / <span class="key" style="background:#8c3a5e"></span>by 2105: land projected lost (modelled)</label>
       <label><input type="checkbox" data-layer="pixels" checked> <span class="key" style="background:#ffd84d;border:1px solid #888"></span>Pixel squares and 1.7 m figure</label>
       <label><input type="checkbox" data-layer="absences" checked> <span class="key" style="border:1.5px dashed #5b6066"></span>Not measured / not gathered</label>
-      <label><input type="checkbox" data-layer="labels" checked> Labels</label>
+      <label><input type="checkbox" data-layer="labels"> Labels in the scene (off by default)</label>
     </div>
 
     <details>
@@ -76,6 +76,6 @@
     const t = document.getElementById('panel-toggle'), p = document.getElementById('panel');
     t.addEventListener('click', () => { p.hidden = !p.hidden; t.setAttribute('aria-expanded', !p.hidden); t.textContent = p.hidden ? 'Show panel' : 'Hide panel'; });
   </script>
-  <script type="module" src="world.js?v=9"></script>
+  <script type="module" src="world.js?v=10"></script>
 </body>
 </html>
