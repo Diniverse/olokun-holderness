@@ -12,7 +12,7 @@ This is the second site of [Olokun](https://github.com/Diniverse/olokun). The fi
 - **Map** with Sentinel-2 cloudless imagery, plus live Environment Agency and EMODnet layers: LiDAR hillshade, projected erosion to 2055 and 2105, and seabed depth.
 - **Observers by kind of knowledge:** `measured`, `modelled`, `bio-indicator`, `situated` (empty), `cosmology` (empty), `speculation`. Each item has its source, date, resolution and certainty, and says what it misses.
 - **Absences:** where the cliff goes, the seabed at land-level detail, the inside of the cliff, losses and compensation, the places already gone, residents' accounts.
-- **3D world (`/xr`):** 1 km² of real LiDAR terrain at true scale, the coarse EMODnet seabed, the EA's projected loss zones tinted onto the ground, 10 m and 30 m pixel squares, a 1.7 m figure, and dashed absence volumes. Five viewpoints; in VR the trigger moves to the next one.
+- **3D world (`/xr`):** 1 km² of real LiDAR terrain at true scale, the coarse EMODnet seabed, the EA's projected loss zones tinted onto the ground, 10 m and 30 m pixel squares, a 1.7 m figure, and dashed absence volumes, all under a real 20 cm aerial photograph. Six viewpoints; in VR the trigger moves to the next one.
 
 ### What is deliberately not here
 
@@ -32,7 +32,7 @@ python -m http.server 8095
 Download the EA *Vertical Aerial Photography Tiles RGBN* tile for the area from https://environment.data.gov.uk/survey, unzip it, then (needs QGIS for its ECW driver):
 
 ```powershell
-.	ools\make-ortho.ps1 -Tiles (Get-ChildItem path	o	iles -Filter *20240917*.ecw).FullName -Date 2024-09-17
+.\tools\make-ortho.ps1 -Tiles (Get-ChildItem path\to\tiles -Filter *20240917*.ecw).FullName -Date 2024-09-17
 ```
 
 ### Rebuilding the 3D data
