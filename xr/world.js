@@ -188,8 +188,8 @@ function absenceVolume(center, size, text) {
   g.add(edges, fill);
   g.position.copy(center);
   const l = label(text, { color: '#3d4146', border: '#5b6066', dashed: true });
-  l.position.set(0, size[1] / 2 + 6, 0);
-  g.add(l);
+  l.position.copy(center).add(new THREE.Vector3(0, size[1] / 2 + 6, 0));
+  g.userData.label = l; // lives in the labels layer (off by default)
   return g;
 }
 
@@ -239,12 +239,14 @@ async function main() {
   layers.pixels.add(pixelFrame(10, COLORS.pixel10, inland, sample), pixelFrame(30, COLORS.pixel30, inland, sample), person(inland.clone().add(new THREE.Vector3(6, 0, 4)), sample));
 
   // Absences
-  layers.absences.add(absenceVolume(new THREE.Vector3(350, -6, 220), [260, 14, 300], 'NOT MEASURED HERE\nWhere the cliff goes: eroded clay, sand\nand gravel moving along and offshore'));
+  const sedimentBox = absenceVolume(new THREE.Vector3(350, -6, 220), [260, 14, 300], 'NOT MEASURED HERE\nWhere the cliff goes: eroded clay, sand\nand gravel moving along and offshore');
+  layers.absences.add(sedimentBox);
+  layers.labels.add(sedimentBox.userData.label);
   const village = new THREE.Vector3(-104, 0, 15); // OSM node for Mappleton (EPSG:27700 522596, 443885)
   village.y = (sample(village.x, village.z) ?? 15) + 30;
   const res = label("NOT GATHERED\nResidents' own accounts of this coast\nTo be gathered with consent. Nothing invented.", { color: '#3d4146', border: '#5b6066', dashed: true });
   res.position.copy(village);
-  layers.absences.add(res);
+  layers.labels.add(res);
 
   // Labels, each saying where it comes from
   const L = (text, x, z, dy, opts) => { const s = label(text, opts); s.position.set(x, Math.max(sample(x, z) ?? 0, 0) + dy, z); layers.labels.add(s); };
@@ -263,13 +265,35 @@ async function main() {
   // Aerial photo (EA Vertical Aerial Photography, OGL), if it has been generated with tools/make-ortho.ps1
   const PHOTO = meta.ortho;
   if (PHOTO) {
-    new THREE.TextureLoader().load('data/' + PHOTO.file, tex => {
+    new THREE.ImageLoader().load('data/' + PHOTO.file, img => {
+      // Where the plane did not photograph (black), paint the height colours instead of black.
+      const cv = document.createElement('canvas');
+      cv.width = img.width; cv.height = img.height;
+      const ctx = cv.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      const px = ctx.getImageData(0, 0, cv.width, cv.height), d = px.data;
+      const sand = new THREE.Color(0xd9cba3), clay = new THREE.Color(0x9c7a5b), field = new THREE.Color(0xa9ab84), low = new THREE.Color(0xc9c2a8), c = new THREE.Color();
+      let filled = 0;
+      for (let y = 0; y < cv.height; y++) for (let x = 0; x < cv.width; x++) {
+        const k = (y * cv.width + x) * 4;
+        if (d[k] + d[k + 1] + d[k + 2] > 12) continue;
+        const v = heights[Math.floor(y * t.rows / cv.height) * t.cols + Math.floor(x * t.cols / cv.width)];
+        const h = v === t.nodata ? 0 : v * t.scale;
+        if (h < 2) c.copy(low).lerp(sand, Math.max(0, (h + 1.5) / 3.5));
+        else if (h < 14) c.copy(sand).lerp(clay, Math.min(1, (h - 2) / 6));
+        else c.copy(clay).lerp(field, Math.min(1, (h - 14) / 3));
+        c.convertLinearToSRGB();
+        d[k] = c.r * 255; d[k + 1] = c.g * 255; d[k + 2] = c.b * 255; filled++;
+      }
+      ctx.putImageData(px, 0, 0);
+      const tex = new THREE.CanvasTexture(cv);
+      PHOTO.gapShare = filled / (cv.width * cv.height);
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
       layers.terrain.userData.setPhoto(tex);
       const r = document.querySelector('#surface-photo');
       if (r) { r.disabled = false; r.checked = true; }
-      $('#photo-credit').textContent = `Aerial photo: Environment Agency, flown ${PHOTO.date}, ${PHOTO.resolution} (shown at about ${PHOTO.shown}). © Environment Agency, Open Government Licence v3.0.`;
+      $('#photo-credit').textContent = `Aerial photo: Environment Agency, flown ${PHOTO.date}, ${PHOTO.resolution} (shown at about ${PHOTO.shown}). © Environment Agency, Open Government Licence v3.0.` + (PHOTO.gapShare > 0.001 ? ` About ${Math.round(PHOTO.gapShare * 100)}% of the area was outside the flight strip and shows height colours instead.` : '');
     });
   }
   document.querySelectorAll('input[name="surface"]').forEach(r => r.addEventListener('change', () => layers.terrain.userData.usePhoto(r.value === 'photo')));
@@ -281,7 +305,8 @@ async function main() {
   const ground = (x, z, up = 0) => new THREE.Vector3(x, (sample(x, z) ?? 0) + up, z);
   const viewpoints = [
     vp('Overview', 'One kilometre of the Holderness coast at Mappleton, at true scale. The cliffs are about 15 to 22 m high.', new THREE.Vector3(650, 420, 620), new THREE.Vector3(0, 0, 0)),
-    vp('Cliff top at the defences', 'Standing on the cliff top beside the rock revetment. Behind the defences, the EA projects no loss. Either side, it projects tens to hundreds of metres.', ground(top0.x - 6, 0), ground(top0.x + 200, 60)),
+    vp('Cliff top at the defences', 'Standing on the cliff top beside the rock revetment. Behind the defences, the EA projects no loss. Either side, it projects tens to hundreds of metres.', ground(top0.x - 6, 0), ground(top0.x + 15, 380)),
+    vp('Above the defences', 'A low aerial view of the rock revetment and groynes: the Environment Agency photograph of 17 September 2024 laid over the measured ground. Note how the cliff line steps back south of the defences.', new THREE.Vector3(top0.x + 230, 95, 170), new THREE.Vector3(top0.x - 10, 8, 10)),
     vp('Inside one satellite pixel', 'You are inside a 10 m square, the size of one Sentinel-2 pixel. The 30 m square is one Landsat pixel. To the satellite, everything inside each square is a single value.', ground(inland.x, inland.z), ground(inland.x + 40, inland.z + 20)),
     (() => {
       const e = zoneEdge(400, 1) ?? new THREE.Vector3(-300, 0, 400);

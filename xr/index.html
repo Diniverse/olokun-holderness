@@ -72,10 +72,10 @@
       <summary>What is real here, and what is not</summary>
       <p><strong>Measured:</strong> the shape of the land, from Environment Agency LiDAR (1 m, shown averaged to 2 m). The seabed, from EMODnet (about 70 × 116 m cells).</p>
       <p><strong>Modelled:</strong> the tinted bands of land projected to be lost by 2055 and 2105, from EA National Coastal Erosion Risk Mapping 2024 (shoreline management plan scenario, with the dataset's "70CC" climate-change allowance).</p>
-      <p><strong>Not real:</strong> the colours. They show height, not what the ground looks like. No photographs are used, because no open high-resolution imagery of this coast was found.</p>
+      <p><strong>Photographed:</strong> the surface is the Environment Agency's aerial photograph of 17 September 2024 (20 cm, shown at about 0.5 m), laid over the LiDAR. The photo and the LiDAR were captured on different dates, so a freshly fallen cliff may not match exactly.</p>
       <p><strong>Not reconciled:</strong> land heights use Ordnance Datum Newlyn; seabed depths use Lowest Astronomical Tide. The seam between observers is left visible.</p>
       <p><strong>Not here:</strong> residents' accounts, and where the eroded cliff goes.</p>
-      <p class="note">Data: contains Environment Agency information © Environment Agency and database right, Open Government Licence v3.0. EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), CC BY 4.0. Built with three.js (MIT).</p>
+      <p class="note">Data: contains Environment Agency information © Environment Agency and database right, Open Government Licence v3.0. EMODnet Bathymetry Consortium (2024), EMODnet Digital Bathymetry (DTM 2024), CC BY 4.0. Aerial photograph © Environment Agency, Open Government Licence v3.0. Built with three.js (MIT).</p>
     </details>
   </aside>
 
@@ -83,6 +83,6 @@
     const t = document.getElementById('panel-toggle'), p = document.getElementById('panel');
     t.addEventListener('click', () => { p.hidden = !p.hidden; t.setAttribute('aria-expanded', !p.hidden); t.textContent = p.hidden ? 'Show panel' : 'Hide panel'; });
   </script>
-  <script type="module" src="world.js?v=11"></script>
+  <script type="module" src="world.js?v=14"></script>
 </body>
 </html>

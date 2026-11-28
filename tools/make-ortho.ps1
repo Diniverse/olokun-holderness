@@ -10,6 +10,8 @@
 param(
   [Parameter(Mandatory = $true)] [string[]] $Tiles,
   [Parameter(Mandatory = $true)] [string] $Date,
+  [string[]] $FillTiles = @(),   # optional: an earlier flight used only where $Tiles has no coverage
+  [string] $FillDate = '',
   [string] $Qgis = (Get-ChildItem "C:\Program Files\QGIS*" -Directory | Sort-Object Name -Descending | Select-Object -First 1).FullName,
   [int] $Size = 2048
 )
@@ -28,7 +30,8 @@ $root = Split-Path -Parent $PSScriptRoot
 $out = Join-Path $root "xr\data\ortho-$Date.jpg"
 $tmp = Join-Path $env:TEMP "olokun-ortho.vrt"
 
-& "$bin\gdalbuildvrt.exe" -overwrite $tmp @Tiles
+# Later sources win in a VRT, so the fill flight goes first; black (0) counts as "no photo".
+& "$bin\gdalbuildvrt.exe" -overwrite -srcnodata "0 0 0 0" -vrtnodata 0 $tmp @($FillTiles + $Tiles)
 if ($LASTEXITCODE) { throw 'gdalbuildvrt failed' }
 
 # Crop to the box, take bands 1-3 (red, green, blue), resample to $Size px (about 0.5 m)
@@ -45,6 +48,6 @@ $shown = [math]::Round(($E1 - $E0) / $Size, 2)
 
 # Tell the 3D world the photo exists (xr/data/meta.json -> "ortho")
 $meta = Join-Path $root 'xr\data\meta.json'
-$js = "const f=process.argv[1],m=JSON.parse(require('fs').readFileSync(f));m.ortho={file:process.argv[2],date:process.argv[3],resolution:process.argv[4]+' m',shown:process.argv[5]+' m',source:'Environment Agency Vertical Aerial Photography',licence:'Open Government Licence v3.0'};require('fs').writeFileSync(f,JSON.stringify(m,null,1));"
-& node -e $js $meta "ortho-$Date.jpg" $Date ([double]$res) $shown
+$js = "const f=process.argv[1],m=JSON.parse(require('fs').readFileSync(f));m.ortho={file:process.argv[2],date:process.argv[3]+(process.argv[6]?' (gaps filled from '+process.argv[6]+')':''),resolution:process.argv[4]+' m',shown:process.argv[5]+' m',source:'Environment Agency Vertical Aerial Photography',licence:'Open Government Licence v3.0'};require('fs').writeFileSync(f,JSON.stringify(m,null,1));"
+& node -e $js $meta "ortho-$Date.jpg" $Date ([double]$res) $shown $FillDate
 Write-Host "Registered in $meta"

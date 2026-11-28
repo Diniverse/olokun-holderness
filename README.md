@@ -16,7 +16,7 @@ This is the second site of [Olokun](https://github.com/Diniverse/olokun). The fi
 
 ### What is deliberately not here
 
-No photographs (no open high-resolution imagery was found), no invented testimony, no Yoruba or other translations, and no content from the 360 Lab's Holderness project, which is all rights reserved. Colours in the 3D world show height, not appearance.
+No invented testimony, no Yoruba or other translations, and no content from the 360 Lab's Holderness project, which is all rights reserved. The 3D surface is a real aerial photograph (Environment Agency, 17 September 2024). About 8% of the box was outside that flight's strip and shows height colours instead.
 
 ## How to run
 
@@ -25,6 +25,14 @@ It's a static site with no build step:
 ```sh
 python -m http.server 8095
 # open http://localhost:8095 and http://localhost:8095/xr/
+```
+
+### Rebuilding the aerial photo
+
+Download the EA *Vertical Aerial Photography Tiles RGBN* tile for the area from https://environment.data.gov.uk/survey, unzip it, then (needs QGIS for its ECW driver):
+
+```powershell
+.	ools\make-ortho.ps1 -Tiles (Get-ChildItem path	o	iles -Filter *20240917*.ecw).FullName -Date 2024-09-17
 ```
 
 ### Rebuilding the 3D data
@@ -42,6 +50,7 @@ It fetches the EA LiDAR (WCS, 1 m, averaged to 2 m), EMODnet bathymetry (WCS) an
 | Data | Source | Licence |
 |---|---|---|
 | Terrain (1 m LiDAR DTM) | Environment Agency | Open Government Licence v3.0 |
+| Aerial photo, 17 Sep 2024, 20 cm | EA Vertical Aerial Photography | Open Government Licence v3.0 |
 | Projected erosion 2055/2105 | EA National Coastal Erosion Risk Mapping 2024 | Open Government Licence v3.0 |
 | Seabed depth | EMODnet Digital Bathymetry (DTM 2024) | CC BY 4.0 |
 | Base imagery | EOxCloudless 2016 / 2024 (EOX, modified Copernicus Sentinel data) | CC BY 4.0 / CC BY-NC-SA 4.0 |

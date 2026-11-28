@@ -9,7 +9,7 @@ Code is licensed separately under the MIT License (see `LICENSE`).
 
 - **Derived 3D data** in `xr/data/` comes from third-party open data and stays
   under those terms:
-  - Environment Agency LiDAR and NCERM 2024: contains Environment Agency
+  - Environment Agency LiDAR, Vertical Aerial Photography (17 Sep 2024) and NCERM 2024: contains Environment Agency
     information © Environment Agency and database right, Open Government Licence v3.0.
   - EMODnet Digital Bathymetry (DTM 2024): CC BY 4.0.
 - **Satellite imagery** is loaded live from EOX and is not stored here:

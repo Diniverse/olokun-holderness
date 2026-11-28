@@ -2087,5 +2087,13 @@
   "cell_m_east": 68.5,
   "cell_m_north": 116,
   "source_url": "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&CoverageId=emodnet__mean&format=text/plain&subset=Lat(53.86892312681635,53.88457208089177)&subset=Long(-0.14911887614942163,-0.1149532664272488)"
+ },
+ "ortho": {
+  "file": "ortho-2024-09-17.jpg",
+  "date": "2024-09-17",
+  "resolution": "0.2 m",
+  "shown": "0.49 m",
+  "source": "Environment Agency Vertical Aerial Photography",
+  "licence": "Open Government Licence v3.0"
  }
 }
