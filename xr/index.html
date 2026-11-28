@@ -50,6 +50,13 @@
     <p id="vp-desc" aria-live="polite"></p>
     <div id="viewpoints" role="group" aria-label="Viewpoints"></div>
 
+    <h2>Surface</h2>
+    <div class="layers">
+      <label><input type="radio" name="surface" value="photo" id="surface-photo" disabled> Aerial photograph (real)</label>
+      <label><input type="radio" name="surface" value="height" checked> Colours by height</label>
+      <p class="note" id="photo-credit">No aerial photo loaded yet.</p>
+    </div>
+
     <h2>Layers</h2>
     <div class="layers">
       <label><input type="checkbox" data-layer="terrain" checked> <span class="key" style="background:#9c7a5b"></span>Land: EA LiDAR, measured</label>
@@ -76,6 +83,6 @@
     const t = document.getElementById('panel-toggle'), p = document.getElementById('panel');
     t.addEventListener('click', () => { p.hidden = !p.hidden; t.setAttribute('aria-expanded', !p.hidden); t.textContent = p.hidden ? 'Show panel' : 'Hide panel'; });
   </script>
-  <script type="module" src="world.js?v=10"></script>
+  <script type="module" src="world.js?v=11"></script>
 </body>
 </html>

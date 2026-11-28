@@ -39,6 +39,7 @@ function makeSampler(t, heights) {
 function terrainMesh(t, heights, zones) {
   const n = t.cols * t.rows;
   const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), colZ = new Float32Array(n * 3);
+  const uv = new Float32Array(n * 2); // for draping the aerial photo (image row 0 = north)
   const z55 = new THREE.Color(COLORS.modelled2055), z105 = new THREE.Color(COLORS.modelled2105), tz = new THREE.Color();
   const sand = new THREE.Color(0xd9cba3), clay = new THREE.Color(0x9c7a5b), field = new THREE.Color(0xa9ab84), low = new THREE.Color(0xc9c2a8);
   const tmp = new THREE.Color();
@@ -46,6 +47,7 @@ function terrainMesh(t, heights, zones) {
     const i = r * t.cols + c, raw = heights[i];
     const h = raw === t.nodata ? WATER_RETURN - 1 : raw * t.scale;
     pos.set([t.x0 + (c + 0.5) * t.cell, h, t.z0 + (r + 0.5) * t.cell], i * 3);
+    uv.set([(c + 0.5) / t.cols, 1 - (r + 0.5) / t.rows], i * 2);
     // Height-based colour ramp (not a photograph): beach → cliff face → field
     if (h < 2) tmp.copy(low).lerp(sand, Math.max(0, (h + 1.5) / 3.5));
     else if (h < 14) tmp.copy(sand).lerp(clay, Math.min(1, (h - 2) / 6));
@@ -66,11 +68,27 @@ function terrainMesh(t, heights, zones) {
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const plain = new THREE.BufferAttribute(col, 3), zoned = new THREE.BufferAttribute(colZ, 3);
   g.setAttribute('color', zoned);
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
-  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  const colourMat = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const m = new THREE.Mesh(g, colourMat);
   m.name = 'terrain';
-  m.userData.showZones = on => { g.setAttribute('color', on ? zoned : plain); };
+  let zonesOn = true, photoMat = null, photoOn = false;
+  // With the photo on, zones are shown by tinting it: white (no tint) outside the zones.
+  const white = new Float32Array(n * 3).fill(1), tintOnly = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const k = zones[i] === 2 ? [1, 0.72, 0.45] : zones[i] === 1 ? [0.95, 0.75, 0.85] : [1, 1, 1];
+    tintOnly.set(k, i * 3);
+  }
+  const whiteAttr = new THREE.BufferAttribute(white, 3), tintAttr = new THREE.BufferAttribute(tintOnly, 3);
+  const refresh = () => {
+    if (photoOn && photoMat) { m.material = photoMat; g.setAttribute('color', zonesOn ? tintAttr : whiteAttr); }
+    else { m.material = colourMat; g.setAttribute('color', zonesOn ? zoned : plain); }
+  };
+  m.userData.showZones = on => { zonesOn = on; refresh(); };
+  m.userData.setPhoto = tex => { photoMat = new THREE.MeshLambertMaterial({ map: tex, vertexColors: true }); photoOn = true; refresh(); };
+  m.userData.usePhoto = on => { photoOn = on && !!photoMat; refresh(); return photoOn; };
   return m;
 }
 
@@ -242,6 +260,19 @@ async function main() {
   L(`Seabed: EMODnet, ${Math.round(meta.seabed.cell_m_east)} × ${Math.round(meta.seabed.cell_m_north)} m cells\nAbout 35–60 times coarser than the land.\nDepths use a different datum (LAT), not reconciled.`, 520, 260, 2, { border: '#2b5d8a' });
   L('10 m: one Sentinel-2 pixel\n30 m: one Landsat pixel\nThe dark figure is 1.7 m tall', inland.x, inland.z, 8, { size: 0.06 });
 
+  // Aerial photo (EA Vertical Aerial Photography, OGL), if it has been generated with tools/make-ortho.ps1
+  const PHOTO = meta.ortho;
+  if (PHOTO) {
+    new THREE.TextureLoader().load('data/' + PHOTO.file, tex => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      layers.terrain.userData.setPhoto(tex);
+      const r = document.querySelector('#surface-photo');
+      if (r) { r.disabled = false; r.checked = true; }
+      $('#photo-credit').textContent = `Aerial photo: Environment Agency, flown ${PHOTO.date}, ${PHOTO.resolution} (shown at about ${PHOTO.shown}). © Environment Agency, Open Government Licence v3.0.`;
+    });
+  }
+  document.querySelectorAll('input[name="surface"]').forEach(r => r.addEventListener('change', () => layers.terrain.userData.usePhoto(r.value === 'photo')));
   layers.labels.visible = false; // off by default; the panel describes each viewpoint instead
   Object.values(layers).forEach(o => scene.add(o));
 
